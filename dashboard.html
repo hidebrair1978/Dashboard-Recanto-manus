@@ -1,0 +1,408 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard Reforma Casa Recanto</title>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #020617; color: #f8fafc; font-family: 'Plus Jakarta Sans', sans-serif; }
+        .glass-card { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.1); border-radius: 1.5rem; }
+        .gradient-text { background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    </style>
+</head>
+<body class="p-6 lg:p-10">
+    <div class="max-w-7xl mx-auto">
+        <header class="mb-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+                <h1 class="text-4xl font-extrabold gradient-text">Reforma Casa Recanto</h1>
+                <p class="text-slate-400 mt-1">Dashboard Executivo de Acompanhamento Financeiro</p>
+            </div>
+            <div class="px-4 py-2 bg-slate-800/50 rounded-full border border-slate-700 text-sm text-slate-300">
+                Atualizado em: 18 de Fev, 2026
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <div class="glass-card p-6">
+                <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">Total Orçado</p>
+                <p class="text-3xl font-bold">R$ 460,138.00</p>
+            </div>
+            <div class="glass-card p-6 border-l-4 border-sky-500">
+                <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">Total Realizado</p>
+                <p class="text-3xl font-bold text-sky-400">R$ 563,431.13</p>
+            </div>
+            <div class="glass-card p-6 border-l-4 border-rose-500">
+                <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">Variação Absoluta</p>
+                <p class="text-3xl font-bold text-rose-400">R$ 103,293.13</p>
+            </div>
+            <div class="glass-card p-6">
+                <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">Variação %</p>
+                <p class="text-3xl font-bold text-rose-400">22.4%</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+            <div class="glass-card p-4 lg:col-span-2">
+                <div id="chart-comp" class="h-[400px]"></div>
+            </div>
+            <div class="glass-card p-4">
+                <div id="chart-pizza" class="h-[400px]"></div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+            <div class="glass-card p-4">
+                <div id="chart-desvio" class="h-[400px]"></div>
+            </div>
+            <div class="glass-card p-6 overflow-hidden">
+                <h3 class="text-lg font-bold mb-4">Análise de Eficiência</h3>
+                <div class="space-y-4">
+                    <div class="p-4 bg-slate-800/30 rounded-xl">
+                        <p class="text-sm text-slate-400">Item com maior economia</p>
+                        <p class="text-xl font-bold text-emerald-400">
+                            Madeira 
+                            <span class="text-sm font-normal ml-2">(-R$ 12,799.37)</span>
+                        </p>
+                    </div>
+                    <div class="p-4 bg-slate-800/30 rounded-xl">
+                        <p class="text-sm text-slate-400">Item com maior estouro</p>
+                        <p class="text-xl font-bold text-rose-400">
+                            Paisagismo
+                            <span class="text-sm font-normal ml-2">(+R$ 47,172.00)</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-card overflow-hidden">
+            <div class="p-6 border-b border-slate-700">
+                <h2 class="text-xl font-bold">Tabela Detalhada de Custos</h2>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left">
+                    <thead class="bg-slate-800/50">
+                        <tr>
+                            <th class="py-4 px-6 text-xs font-bold text-slate-400 uppercase">Categoria</th>
+                            <th class="py-4 px-6 text-xs font-bold text-slate-400 uppercase text-right">Orçado</th>
+                            <th class="py-4 px-6 text-xs font-bold text-slate-400 uppercase text-right">Realizado</th>
+                            <th class="py-4 px-6 text-xs font-bold text-slate-400 uppercase text-right">Desvio</th>
+                            <th class="py-4 px-6 text-xs font-bold text-slate-400 uppercase text-right">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-800">
+                        
+                        <tr class="hover:bg-slate-700/20 transition-colors">
+                            <td class="py-4 px-6 font-semibold">M.o.</td>
+                            <td class="py-4 px-6 text-right text-slate-400">R$ 111,900.00</td>
+                            <td class="py-4 px-6 text-right font-bold">R$ 129,465.04</td>
+                            <td class="py-4 px-6 text-right text-rose-400">
+                                R$ 17,565.04
+                            </td>
+                            <td class="py-4 px-6 text-right">
+                                <span class="px-2 py-1 rounded text-[10px] font-black uppercase bg-rose-500/20 text-rose-400">
+                                    Acima
+                                </span>
+                            </td>
+                        </tr>
+                        
+                        <tr class="hover:bg-slate-700/20 transition-colors">
+                            <td class="py-4 px-6 font-semibold">Carpinteiro</td>
+                            <td class="py-4 px-6 text-right text-slate-400">R$ 50,000.00</td>
+                            <td class="py-4 px-6 text-right font-bold">R$ 85,700.00</td>
+                            <td class="py-4 px-6 text-right text-rose-400">
+                                R$ 35,700.00
+                            </td>
+                            <td class="py-4 px-6 text-right">
+                                <span class="px-2 py-1 rounded text-[10px] font-black uppercase bg-rose-500/20 text-rose-400">
+                                    Acima
+                                </span>
+                            </td>
+                        </tr>
+                        
+                        <tr class="hover:bg-slate-700/20 transition-colors">
+                            <td class="py-4 px-6 font-semibold">Pintura</td>
+                            <td class="py-4 px-6 text-right text-slate-400">R$ 80,000.00</td>
+                            <td class="py-4 px-6 text-right font-bold">R$ 72,500.00</td>
+                            <td class="py-4 px-6 text-right text-emerald-400">
+                                R$ -7,500.00
+                            </td>
+                            <td class="py-4 px-6 text-right">
+                                <span class="px-2 py-1 rounded text-[10px] font-black uppercase bg-emerald-500/20 text-emerald-400">
+                                    No Prazo
+                                </span>
+                            </td>
+                        </tr>
+                        
+                        <tr class="hover:bg-slate-700/20 transition-colors">
+                            <td class="py-4 px-6 font-semibold">Materiais</td>
+                            <td class="py-4 px-6 text-right text-slate-400">R$ 50,000.00</td>
+                            <td class="py-4 px-6 text-right font-bold">R$ 69,166.46</td>
+                            <td class="py-4 px-6 text-right text-rose-400">
+                                R$ 19,166.46
+                            </td>
+                            <td class="py-4 px-6 text-right">
+                                <span class="px-2 py-1 rounded text-[10px] font-black uppercase bg-rose-500/20 text-rose-400">
+                                    Acima
+                                </span>
+                            </td>
+                        </tr>
+                        
+                        <tr class="hover:bg-slate-700/20 transition-colors">
+                            <td class="py-4 px-6 font-semibold">Taxa adminitração</td>
+                            <td class="py-4 px-6 text-right text-slate-400">R$ 30,000.00</td>
+                            <td class="py-4 px-6 text-right font-bold">R$ 55,000.00</td>
+                            <td class="py-4 px-6 text-right text-rose-400">
+                                R$ 25,000.00
+                            </td>
+                            <td class="py-4 px-6 text-right">
+                                <span class="px-2 py-1 rounded text-[10px] font-black uppercase bg-rose-500/20 text-rose-400">
+                                    Acima
+                                </span>
+                            </td>
+                        </tr>
+                        
+                        <tr class="hover:bg-slate-700/20 transition-colors">
+                            <td class="py-4 px-6 font-semibold">Paisagismo</td>
+                            <td class="py-4 px-6 text-right text-slate-400">R$ 0.00</td>
+                            <td class="py-4 px-6 text-right font-bold">R$ 47,172.00</td>
+                            <td class="py-4 px-6 text-right text-rose-400">
+                                R$ 47,172.00
+                            </td>
+                            <td class="py-4 px-6 text-right">
+                                <span class="px-2 py-1 rounded text-[10px] font-black uppercase bg-rose-500/20 text-rose-400">
+                                    Acima
+                                </span>
+                            </td>
+                        </tr>
+                        
+                        <tr class="hover:bg-slate-700/20 transition-colors">
+                            <td class="py-4 px-6 font-semibold">Madeira</td>
+                            <td class="py-4 px-6 text-right text-slate-400">R$ 50,000.00</td>
+                            <td class="py-4 px-6 text-right font-bold">R$ 37,200.63</td>
+                            <td class="py-4 px-6 text-right text-emerald-400">
+                                R$ -12,799.37
+                            </td>
+                            <td class="py-4 px-6 text-right">
+                                <span class="px-2 py-1 rounded text-[10px] font-black uppercase bg-emerald-500/20 text-emerald-400">
+                                    No Prazo
+                                </span>
+                            </td>
+                        </tr>
+                        
+                        <tr class="hover:bg-slate-700/20 transition-colors">
+                            <td class="py-4 px-6 font-semibold">Locações</td>
+                            <td class="py-4 px-6 text-right text-slate-400">R$ 5,400.00</td>
+                            <td class="py-4 px-6 text-right font-bold">R$ 19,320.15</td>
+                            <td class="py-4 px-6 text-right text-rose-400">
+                                R$ 13,920.15
+                            </td>
+                            <td class="py-4 px-6 text-right">
+                                <span class="px-2 py-1 rounded text-[10px] font-black uppercase bg-rose-500/20 text-rose-400">
+                                    Acima
+                                </span>
+                            </td>
+                        </tr>
+                        
+                        <tr class="hover:bg-slate-700/20 transition-colors">
+                            <td class="py-4 px-6 font-semibold">Calha</td>
+                            <td class="py-4 px-6 text-right text-slate-400">R$ 30,000.00</td>
+                            <td class="py-4 px-6 text-right font-bold">R$ 18,571.00</td>
+                            <td class="py-4 px-6 text-right text-emerald-400">
+                                R$ -11,429.00
+                            </td>
+                            <td class="py-4 px-6 text-right">
+                                <span class="px-2 py-1 rounded text-[10px] font-black uppercase bg-emerald-500/20 text-emerald-400">
+                                    No Prazo
+                                </span>
+                            </td>
+                        </tr>
+                        
+                        <tr class="hover:bg-slate-700/20 transition-colors">
+                            <td class="py-4 px-6 font-semibold">Reservatório</td>
+                            <td class="py-4 px-6 text-right text-slate-400">R$ 15,000.00</td>
+                            <td class="py-4 px-6 text-right font-bold">R$ 12,000.00</td>
+                            <td class="py-4 px-6 text-right text-emerald-400">
+                                R$ -3,000.00
+                            </td>
+                            <td class="py-4 px-6 text-right">
+                                <span class="px-2 py-1 rounded text-[10px] font-black uppercase bg-emerald-500/20 text-emerald-400">
+                                    No Prazo
+                                </span>
+                            </td>
+                        </tr>
+                        
+                        <tr class="hover:bg-slate-700/20 transition-colors">
+                            <td class="py-4 px-6 font-semibold">Caçamba entulho</td>
+                            <td class="py-4 px-6 text-right text-slate-400">R$ 6,750.00</td>
+                            <td class="py-4 px-6 text-right font-bold">R$ 6,494.85</td>
+                            <td class="py-4 px-6 text-right text-emerald-400">
+                                R$ -255.15
+                            </td>
+                            <td class="py-4 px-6 text-right">
+                                <span class="px-2 py-1 rounded text-[10px] font-black uppercase bg-emerald-500/20 text-emerald-400">
+                                    No Prazo
+                                </span>
+                            </td>
+                        </tr>
+                        
+                        <tr class="hover:bg-slate-700/20 transition-colors">
+                            <td class="py-4 px-6 font-semibold">Refeições</td>
+                            <td class="py-4 px-6 text-right text-slate-400">R$ 5,808.00</td>
+                            <td class="py-4 px-6 text-right font-bold">R$ 4,641.00</td>
+                            <td class="py-4 px-6 text-right text-emerald-400">
+                                R$ -1,167.00
+                            </td>
+                            <td class="py-4 px-6 text-right">
+                                <span class="px-2 py-1 rounded text-[10px] font-black uppercase bg-emerald-500/20 text-emerald-400">
+                                    No Prazo
+                                </span>
+                            </td>
+                        </tr>
+                        
+                        <tr class="hover:bg-slate-700/20 transition-colors">
+                            <td class="py-4 px-6 font-semibold">Gesso</td>
+                            <td class="py-4 px-6 text-right text-slate-400">R$ 0.00</td>
+                            <td class="py-4 px-6 text-right font-bold">R$ 3,800.00</td>
+                            <td class="py-4 px-6 text-right text-rose-400">
+                                R$ 3,800.00
+                            </td>
+                            <td class="py-4 px-6 text-right">
+                                <span class="px-2 py-1 rounded text-[10px] font-black uppercase bg-rose-500/20 text-rose-400">
+                                    Acima
+                                </span>
+                            </td>
+                        </tr>
+                        
+                        <tr class="hover:bg-slate-700/20 transition-colors">
+                            <td class="py-4 px-6 font-semibold">Cascata</td>
+                            <td class="py-4 px-6 text-right text-slate-400">R$ 0.00</td>
+                            <td class="py-4 px-6 text-right font-bold">R$ 2,400.00</td>
+                            <td class="py-4 px-6 text-right text-rose-400">
+                                R$ 2,400.00
+                            </td>
+                            <td class="py-4 px-6 text-right">
+                                <span class="px-2 py-1 rounded text-[10px] font-black uppercase bg-rose-500/20 text-rose-400">
+                                    Acima
+                                </span>
+                            </td>
+                        </tr>
+                        
+                        <tr class="hover:bg-slate-700/20 transition-colors">
+                            <td class="py-4 px-6 font-semibold">Betoneira</td>
+                            <td class="py-4 px-6 text-right text-slate-400">R$ 1,500.00</td>
+                            <td class="py-4 px-6 text-right font-bold">R$ 0.00</td>
+                            <td class="py-4 px-6 text-right text-emerald-400">
+                                R$ -1,500.00
+                            </td>
+                            <td class="py-4 px-6 text-right">
+                                <span class="px-2 py-1 rounded text-[10px] font-black uppercase bg-emerald-500/20 text-emerald-400">
+                                    No Prazo
+                                </span>
+                            </td>
+                        </tr>
+                        
+                        <tr class="hover:bg-slate-700/20 transition-colors">
+                            <td class="py-4 px-6 font-semibold">Aço</td>
+                            <td class="py-4 px-6 text-right text-slate-400">R$ 2,000.00</td>
+                            <td class="py-4 px-6 text-right font-bold">R$ 0.00</td>
+                            <td class="py-4 px-6 text-right text-emerald-400">
+                                R$ -2,000.00
+                            </td>
+                            <td class="py-4 px-6 text-right">
+                                <span class="px-2 py-1 rounded text-[10px] font-black uppercase bg-emerald-500/20 text-emerald-400">
+                                    No Prazo
+                                </span>
+                            </td>
+                        </tr>
+                        
+                        <tr class="hover:bg-slate-700/20 transition-colors">
+                            <td class="py-4 px-6 font-semibold">Areia</td>
+                            <td class="py-4 px-6 text-right text-slate-400">R$ 2,160.00</td>
+                            <td class="py-4 px-6 text-right font-bold">R$ 0.00</td>
+                            <td class="py-4 px-6 text-right text-emerald-400">
+                                R$ -2,160.00
+                            </td>
+                            <td class="py-4 px-6 text-right">
+                                <span class="px-2 py-1 rounded text-[10px] font-black uppercase bg-emerald-500/20 text-emerald-400">
+                                    No Prazo
+                                </span>
+                            </td>
+                        </tr>
+                        
+                        <tr class="hover:bg-slate-700/20 transition-colors">
+                            <td class="py-4 px-6 font-semibold">Brita</td>
+                            <td class="py-4 px-6 text-right text-slate-400">R$ 1,920.00</td>
+                            <td class="py-4 px-6 text-right font-bold">R$ 0.00</td>
+                            <td class="py-4 px-6 text-right text-emerald-400">
+                                R$ -1,920.00
+                            </td>
+                            <td class="py-4 px-6 text-right">
+                                <span class="px-2 py-1 rounded text-[10px] font-black uppercase bg-emerald-500/20 text-emerald-400">
+                                    No Prazo
+                                </span>
+                            </td>
+                        </tr>
+                        
+                        <tr class="hover:bg-slate-700/20 transition-colors">
+                            <td class="py-4 px-6 font-semibold">Cimento</td>
+                            <td class="py-4 px-6 text-right text-slate-400">R$ 6,700.00</td>
+                            <td class="py-4 px-6 text-right font-bold">R$ 0.00</td>
+                            <td class="py-4 px-6 text-right text-emerald-400">
+                                R$ -6,700.00
+                            </td>
+                            <td class="py-4 px-6 text-right">
+                                <span class="px-2 py-1 rounded text-[10px] font-black uppercase bg-emerald-500/20 text-emerald-400">
+                                    No Prazo
+                                </span>
+                            </td>
+                        </tr>
+                        
+                        <tr class="hover:bg-slate-700/20 transition-colors">
+                            <td class="py-4 px-6 font-semibold">Encadador</td>
+                            <td class="py-4 px-6 text-right text-slate-400">R$ 6,000.00</td>
+                            <td class="py-4 px-6 text-right font-bold">R$ 0.00</td>
+                            <td class="py-4 px-6 text-right text-emerald-400">
+                                R$ -6,000.00
+                            </td>
+                            <td class="py-4 px-6 text-right">
+                                <span class="px-2 py-1 rounded text-[10px] font-black uppercase bg-emerald-500/20 text-emerald-400">
+                                    No Prazo
+                                </span>
+                            </td>
+                        </tr>
+                        
+                        <tr class="hover:bg-slate-700/20 transition-colors">
+                            <td class="py-4 px-6 font-semibold">Vidraceiro</td>
+                            <td class="py-4 px-6 text-right text-slate-400">R$ 5,000.00</td>
+                            <td class="py-4 px-6 text-right font-bold">R$ 0.00</td>
+                            <td class="py-4 px-6 text-right text-emerald-400">
+                                R$ -5,000.00
+                            </td>
+                            <td class="py-4 px-6 text-right">
+                                <span class="px-2 py-1 rounded text-[10px] font-black uppercase bg-emerald-500/20 text-emerald-400">
+                                    No Prazo
+                                </span>
+                            </td>
+                        </tr>
+                        
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const config = { responsive: true, displayModeBar: false };
+        const figComp = {"data":[{"marker":{"color":"#818cf8"},"name":"Or\u00e7ado","opacity":0.6,"orientation":"h","x":{"dtype":"f8","bdata":"AAAAAMBR+0AAAAAAAGroQAAAAAAAiPNAAAAAAABq6EAAAAAAAEzdQAAAAAAAAAAAAAAAAABq6EAAAAAAABi1QAAAAAAATN1AAAAAAABMzUAAAAAAAF66QAAAAAAAsLZA"},"y":["M.o.","Carpinteiro","Pintura","Materiais","Taxa adminitra\u00e7\u00e3o","Paisagismo","Madeira","Loca\u00e7\u00f5es","Calha","Reservat\u00f3rio","Ca\u00e7amba entulho","Refei\u00e7\u00f5es"],"type":"bar"},{"marker":{"color":"#38bdf8"},"name":"Realizado","orientation":"h","x":{"dtype":"f8","bdata":"PQrXo5Cb\u002f0AAAAAAQOz0QAAAAABAs\u002fFAw\u002fUoXOfi8EAAAAAAANvqQAAAAACACOdAj8L1KBQq4kCamZmZCd7SQAAAAADAItJAAAAAAABwx0CZmZmZ2V65QAAAAAAAIbJA"},"y":["M.o.","Carpinteiro","Pintura","Materiais","Taxa adminitra\u00e7\u00e3o","Paisagismo","Madeira","Loca\u00e7\u00f5es","Calha","Reservat\u00f3rio","Ca\u00e7amba entulho","Refei\u00e7\u00f5es"],"type":"bar"}],"layout":{"template":{"data":{"barpolar":[{"marker":{"line":{"color":"rgb(17,17,17)","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#f2f5fa"},"error_y":{"color":"#f2f5fa"},"marker":{"line":{"color":"rgb(17,17,17)","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#A2B1C6","gridcolor":"#506784","linecolor":"#506784","minorgridcolor":"#506784","startlinecolor":"#A2B1C6"},"baxis":{"endlinecolor":"#A2B1C6","gridcolor":"#506784","linecolor":"#506784","minorgridcolor":"#506784","startlinecolor":"#A2B1C6"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"line":{"color":"#283442"}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"marker":{"line":{"color":"#283442"}},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#506784"},"line":{"color":"rgb(17,17,17)"}},"header":{"fill":{"color":"#2a3f5f"},"line":{"color":"rgb(17,17,17)"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#f2f5fa","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#f2f5fa"},"geo":{"bgcolor":"rgb(17,17,17)","lakecolor":"rgb(17,17,17)","landcolor":"rgb(17,17,17)","showlakes":true,"showland":true,"subunitcolor":"#506784"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"dark"},"paper_bgcolor":"rgb(17,17,17)","plot_bgcolor":"rgb(17,17,17)","polar":{"angularaxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""},"bgcolor":"rgb(17,17,17)","radialaxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"rgb(17,17,17)","gridcolor":"#506784","gridwidth":2,"linecolor":"#506784","showbackground":true,"ticks":"","zerolinecolor":"#C8D4E3"},"yaxis":{"backgroundcolor":"rgb(17,17,17)","gridcolor":"#506784","gridwidth":2,"linecolor":"#506784","showbackground":true,"ticks":"","zerolinecolor":"#C8D4E3"},"zaxis":{"backgroundcolor":"rgb(17,17,17)","gridcolor":"#506784","gridwidth":2,"linecolor":"#506784","showbackground":true,"ticks":"","zerolinecolor":"#C8D4E3"}},"shapedefaults":{"line":{"color":"#f2f5fa"}},"sliderdefaults":{"bgcolor":"#C8D4E3","bordercolor":"rgb(17,17,17)","borderwidth":1,"tickwidth":0},"ternary":{"aaxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""},"baxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""},"bgcolor":"rgb(17,17,17)","caxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""}},"title":{"x":0.05},"updatemenudefaults":{"bgcolor":"#506784","borderwidth":0},"xaxis":{"automargin":true,"gridcolor":"#283442","linecolor":"#506784","ticks":"","title":{"standoff":15},"zerolinecolor":"#283442","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#283442","linecolor":"#506784","ticks":"","title":{"standoff":15},"zerolinecolor":"#283442","zerolinewidth":2}}},"yaxis":{"categoryorder":"total ascending"},"margin":{"l":20,"r":20,"t":40,"b":20},"xaxis":{"title":{"text":"Valor (R$)"},"tickformat":"R$,.2f"},"title":{"text":"Top 12 Itens: Or\u00e7ado vs Realizado"},"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","barmode":"group"}};
+        const figPizza = {"data":[{"domain":{"x":[0.0,1.0],"y":[0.0,1.0]},"hole":0.6,"hovertemplate":"Item=%{label}\u003cbr\u003eRealizado=%{value}\u003cextra\u003e\u003c\u002fextra\u003e","labels":["Calha","Carpinteiro","Cascata","Ca\u00e7amba entulho","Gesso","Loca\u00e7\u00f5es","M.o.","Madeira","Materiais","Paisagismo","Pintura","Refei\u00e7\u00f5es","Reservat\u00f3rio","Taxa adminitra\u00e7\u00e3o"],"legendgroup":"","name":"","showlegend":true,"values":{"dtype":"f8","bdata":"AAAAAMAi0kAAAAAAQOz0QAAAAAAAwKJAmZmZmdleuUAAAAAAALCtQJqZmZkJ3tJAPQrXo5Cb\u002f0CPwvUoFCriQMP1KFzn4vBAAAAAAIAI50AAAAAAQLPxQAAAAAAAIbJAAAAAAABwx0AAAAAAANvqQA=="},"type":"pie"}],"layout":{"template":{"data":{"barpolar":[{"marker":{"line":{"color":"rgb(17,17,17)","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#f2f5fa"},"error_y":{"color":"#f2f5fa"},"marker":{"line":{"color":"rgb(17,17,17)","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#A2B1C6","gridcolor":"#506784","linecolor":"#506784","minorgridcolor":"#506784","startlinecolor":"#A2B1C6"},"baxis":{"endlinecolor":"#A2B1C6","gridcolor":"#506784","linecolor":"#506784","minorgridcolor":"#506784","startlinecolor":"#A2B1C6"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"line":{"color":"#283442"}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"marker":{"line":{"color":"#283442"}},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#506784"},"line":{"color":"rgb(17,17,17)"}},"header":{"fill":{"color":"#2a3f5f"},"line":{"color":"rgb(17,17,17)"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#f2f5fa","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#f2f5fa"},"geo":{"bgcolor":"rgb(17,17,17)","lakecolor":"rgb(17,17,17)","landcolor":"rgb(17,17,17)","showlakes":true,"showland":true,"subunitcolor":"#506784"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"dark"},"paper_bgcolor":"rgb(17,17,17)","plot_bgcolor":"rgb(17,17,17)","polar":{"angularaxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""},"bgcolor":"rgb(17,17,17)","radialaxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"rgb(17,17,17)","gridcolor":"#506784","gridwidth":2,"linecolor":"#506784","showbackground":true,"ticks":"","zerolinecolor":"#C8D4E3"},"yaxis":{"backgroundcolor":"rgb(17,17,17)","gridcolor":"#506784","gridwidth":2,"linecolor":"#506784","showbackground":true,"ticks":"","zerolinecolor":"#C8D4E3"},"zaxis":{"backgroundcolor":"rgb(17,17,17)","gridcolor":"#506784","gridwidth":2,"linecolor":"#506784","showbackground":true,"ticks":"","zerolinecolor":"#C8D4E3"}},"shapedefaults":{"line":{"color":"#f2f5fa"}},"sliderdefaults":{"bgcolor":"#C8D4E3","bordercolor":"rgb(17,17,17)","borderwidth":1,"tickwidth":0},"ternary":{"aaxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""},"baxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""},"bgcolor":"rgb(17,17,17)","caxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""}},"title":{"x":0.05},"updatemenudefaults":{"bgcolor":"#506784","borderwidth":0},"xaxis":{"automargin":true,"gridcolor":"#283442","linecolor":"#506784","ticks":"","title":{"standoff":15},"zerolinecolor":"#283442","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#283442","linecolor":"#506784","ticks":"","title":{"standoff":15},"zerolinecolor":"#283442","zerolinewidth":2}}},"legend":{"tracegroupgap":0},"margin":{"t":40,"l":10,"r":10,"b":10},"piecolorway":["rgb(229, 134, 6)","rgb(93, 105, 177)","rgb(82, 188, 163)","rgb(153, 201, 69)","rgb(204, 97, 176)","rgb(36, 121, 108)","rgb(218, 165, 27)","rgb(47, 138, 196)","rgb(118, 78, 159)","rgb(237, 100, 90)","rgb(165, 170, 153)"],"title":{"text":"Distribui\u00e7\u00e3o do Custo Realizado"},"paper_bgcolor":"rgba(0,0,0,0)","showlegend":false}};
+        const figDesvio = {"data":[{"marker":{"color":"#fb7185"},"orientation":"h","x":{"dtype":"f8","bdata":"AAAAAIAI50AAAAAAgG7hQAAAAAAAathADNejcJ230kD0KFyPQifRQDMzMzMTMMtAAAAAAACwrUAAAAAAAMCiQA=="},"y":["Paisagismo","Carpinteiro","Taxa adminitra\u00e7\u00e3o","Materiais","M.o.","Loca\u00e7\u00f5es","Gesso","Cascata"],"type":"bar"}],"layout":{"template":{"data":{"barpolar":[{"marker":{"line":{"color":"rgb(17,17,17)","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#f2f5fa"},"error_y":{"color":"#f2f5fa"},"marker":{"line":{"color":"rgb(17,17,17)","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#A2B1C6","gridcolor":"#506784","linecolor":"#506784","minorgridcolor":"#506784","startlinecolor":"#A2B1C6"},"baxis":{"endlinecolor":"#A2B1C6","gridcolor":"#506784","linecolor":"#506784","minorgridcolor":"#506784","startlinecolor":"#A2B1C6"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"line":{"color":"#283442"}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"marker":{"line":{"color":"#283442"}},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#506784"},"line":{"color":"rgb(17,17,17)"}},"header":{"fill":{"color":"#2a3f5f"},"line":{"color":"rgb(17,17,17)"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#f2f5fa","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#f2f5fa"},"geo":{"bgcolor":"rgb(17,17,17)","lakecolor":"rgb(17,17,17)","landcolor":"rgb(17,17,17)","showlakes":true,"showland":true,"subunitcolor":"#506784"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"dark"},"paper_bgcolor":"rgb(17,17,17)","plot_bgcolor":"rgb(17,17,17)","polar":{"angularaxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""},"bgcolor":"rgb(17,17,17)","radialaxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"rgb(17,17,17)","gridcolor":"#506784","gridwidth":2,"linecolor":"#506784","showbackground":true,"ticks":"","zerolinecolor":"#C8D4E3"},"yaxis":{"backgroundcolor":"rgb(17,17,17)","gridcolor":"#506784","gridwidth":2,"linecolor":"#506784","showbackground":true,"ticks":"","zerolinecolor":"#C8D4E3"},"zaxis":{"backgroundcolor":"rgb(17,17,17)","gridcolor":"#506784","gridwidth":2,"linecolor":"#506784","showbackground":true,"ticks":"","zerolinecolor":"#C8D4E3"}},"shapedefaults":{"line":{"color":"#f2f5fa"}},"sliderdefaults":{"bgcolor":"#C8D4E3","bordercolor":"rgb(17,17,17)","borderwidth":1,"tickwidth":0},"ternary":{"aaxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""},"baxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""},"bgcolor":"rgb(17,17,17)","caxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""}},"title":{"x":0.05},"updatemenudefaults":{"bgcolor":"#506784","borderwidth":0},"xaxis":{"automargin":true,"gridcolor":"#283442","linecolor":"#506784","ticks":"","title":{"standoff":15},"zerolinecolor":"#283442","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#283442","linecolor":"#506784","ticks":"","title":{"standoff":15},"zerolinecolor":"#283442","zerolinewidth":2}}},"yaxis":{"categoryorder":"total ascending"},"margin":{"l":20,"r":20,"t":40,"b":20},"xaxis":{"title":{"text":"Desvio (R$)"},"tickformat":"R$,.2f"},"title":{"text":"Maiores Estouros de Or\u00e7amento (R$)"},"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)"}};
+        Plotly.newPlot('chart-comp', figComp.data, figComp.layout, config);
+        Plotly.newPlot('chart-pizza', figPizza.data, figPizza.layout, config);
+        Plotly.newPlot('chart-desvio', figDesvio.data, figDesvio.layout, config);
+    </script>
+</body>
+</html>
